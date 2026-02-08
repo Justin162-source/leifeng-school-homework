@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>雷锋小学文创精品设计 - Justin作品集</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', 'SimHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        /* 背景水印 */
+        .page-watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 8em;
+            color: rgba(102, 126, 234, 0.04);
+            font-weight: bold;
+            z-index: 0;
+            pointer-events: none;
+            user-select: none;
+        }
+        
+        /* 固定水印 */
+        .watermark {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 18px 35px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.3em;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        .watermark::before {
+            content: "✨";
+            font-size: 1.5em;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6); }
+            50% { transform: scale(1.05); box-shadow: 0 12px 35px rgba(102, 126, 234, 0.8); }
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 25px;
+            padding: 50px;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding-bottom: 40px;
+            border-bottom: 4px solid #667eea;
+        }
+        
+        .header h1 {
+            color: #2d3748;
+            font-size: 3.2em;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .header .subtitle {
+            color: #718096;
+            font-size: 1.3em;
+            margin: 15px 0;
+            font-weight: 500;
+        }
+        
+        .header .tagline {
+            color: #f5576c;
+            font-size: 1.5em;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        
+        .download-section {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+        
+        .download-section h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        
+        .download-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        
+        .download-btn {
+            background: white;
+            color: #38f9d7;
+            padding: 15px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        
+        .download-btn::before {
+            content: "📥";
+            font-size: 1.3em;
+        }
+        
+        .concept-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 50px;
+        }
+        
+        .concept-box h2 {
+            font-size: 2.2em;
+            margin-bottom: 25px;
+        }
+        
+        .concept-box p {
+            font-size: 1.2em;
+            line-height: 2;
+            margin-bottom: 15px;
+        }
+        
+        .product-grid {
+            display: grid;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s;
+            border: 3px solid transparent;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            border-color: #667eea;
+        }
+        
+        .product-header {
+            padding: 30px;
+            color: white;
+            font-size: 2em;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        .cat-1 { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .cat-2 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .cat-3 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .cat-4 { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .cat-5 { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+        
+        .product-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            background: #f7fafc;
+        }
+        
+        .product-content {
+            padding: 40px;
+        }
+        
+        .product-title {
+            color: #2d3748;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            border-left: 5px solid #667eea;
+            padding-left: 20px;
+        }
+        
+        .innovation-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #8b6914;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            font-size: 0.95em;
+        }
+        
+        .innovation-tag::before {
+            content: "⚡ ";
+        }
+        
+        .product-desc {
+            color: #4a5568;
+            font-size: 1.15em;
+            line-height: 1.9;
+            margin-bottom: 30px;
+        }
+        
+        .features {
+            background: #edf2f7;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 25px;
+        }
+        
+        .features h3 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+        }
+        
+        .features ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .features li {
+            padding: 12px 0;
+            color: #2d3748;
+            line-height: 1.7;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .features li::before {
+            content: "▸";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 1.4em;
+            flex-shrink: 0;
+        }
+        
+        .features li strong {
+            color: #f5576c;
+        }
+        
+        .summary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px;
+            border-radius: 25px;
+            text-align: center;
+        }
+        
+        .summary h2 {
+            font-size: 2.8em;
+            margin-bottom: 35px;
+        }
+        
+        .summary p {
+            font-size: 1.3em;
+            line-height: 2.2;
+            margin-bottom: 20px;
+        }
+        
+        .summary .highlight {
+            background: rgba(255, 255, 255, 0.25);
+            padding: 5px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .download-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-watermark">JUSTIN · 雷锋小学</div>
+    <div class="watermark">Designed by Justin</div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🌟 雷锋小学文创精品设计</h1>
+            <p class="subtitle">北京雷锋小学 2025-2026学年寒假作业</p>
+            <p class="tagline">"不在多在于精" · 创新传承雷锋精神</p>
+        </div>
+        
+        <div class="download-section">
+            <h2>📦 完整作品下载</h2>
+            <p style="font-size: 1.2em; margin: 20px 0;">点击下方按钮下载本网页和所有产品图片</p>
+            <div class="download-buttons">
+                <a href="01_hoodie.png" download="雷锋小学-螺丝钉卫衣.png" class="download-btn">下载卫衣图片</a>
+                <a href="02_notebook.png" download="雷锋小学-打卡笔记本.png" class="download-btn">下载笔记本图片</a>
+                <a href="03_powerbank.png" download="雷锋小学-向阳充电宝.png" class="download-btn">下载充电宝图片</a>
+                <a href="04_ar_card.png" download="雷锋小学-AR纪念卡.png" class="download-btn">下载AR卡图片</a>
+                <a href="05_blindbox.png" download="雷锋小学-故事盲盒.png" class="download-btn">下载盲盒图片</a>
+            </div>
+            <p style="margin-top: 30px; font-size: 1.1em;">💡 提示：可以右键"另存为"保存本网页，或直接打印/截图提交作业</p>
+        </div>
+        
+        <div class="concept-box">
+            <h2>💡 核心设计理念</h2>
+            <p><strong>设计名称：</strong>"锋芒少年" 创新文创系列</p>
+            <p>本设计突破传统"简单印字"的模式，将雷锋精神深度融入产品的<strong>结构设计、功能创新、材质选择</strong>中。</p>
+            <p><strong>🎯 三大创新维度：</strong></p>
+            <p>1️⃣ <strong>结构创新</strong> - 产品形态本身就是雷锋精神的具象化</p>
+            <p>2️⃣ <strong>交互创新</strong> - 使用过程成为精神传承的体验</p>
+            <p>3️⃣ <strong>材质创新</strong> - 环保、可持续，体现"为人民服务"的现代诠释</p>
+        </div>
+        
+        <div class="product-grid">
+            <!-- 产品1 -->
+            <div class="product-card">
+                <div class="product-header cat-1">👕 "螺丝钉"连帽卫衣</div>
+                <img src="01_hoodie.png" alt="螺丝钉连帽卫衣" class="product-image">
+                <div class="product-content">
+                    <div class="innovation-tag">结构创新 · 功能创新</div>
+                    <h2 class="product-title">创意亮点</h2>
+                    <p class="product-desc">
+                        这不仅仅是一件印有图案的卫衣，而是将雷锋精神融入每一个设计细节的创新服饰。
+                        从拉链到袖口，从口袋到帽子，每个部分都在讲述雷锋的故事。
+                    </p>
+                    <div class="features">
+                        <h3>✨ 核心创新</h3>
+                        <ul>
+                            <li><strong>螺丝钉拉链头：</strong>金属材质，实际可用的螺丝钉造型，象征"虽小但重要"的精神，每次拉拉链都是一次精神提醒</li>
+                            <li><strong>渐变袖口设计：</strong>从红色（热情）渐变到金色（传承），象征雷锋精神代代相传</li>
+                            <li><strong>立体胸章图案：</strong>采用3D刺绣工艺，螺丝钉图案具有浮雕质感，可触摸感知</li>
+                            <li><strong>帽子内侧名言：</strong>翻开帽子可见"做一颗永不生锈的螺丝钉"，只有穿着者知道的秘密鼓励</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 产品2 -->
+            <div class="product-card">
+                <div class="product-header cat-2">📚 "好事打卡"互动笔记本</div>
+                <img src="02_notebook.png" alt="好事打卡笔记本" class="product-image">
+                <div class="product-content">
+                    <div class="innovation-tag">交互设计 · 行为引导</div>
+                    <h2 class="product-title">创意亮点</h2>
+                    <p class="product-desc">
+                        这是一本会"记录善良"的笔记本。封面的立体螺丝钉不仅是装饰，更是可以真实触摸的精神象征。
+                        每一页都设计了"每日好事打卡"专区，将雷锋精神转化为可量化的日常行为。
+                    </p>
+                    <div class="features">
+                        <h3>✨ 核心创新</h3>
+                        <ul>
+                            <li><strong>3D浮雕封面：</strong>采用UV凸版印刷工艺，螺丝钉图案高出纸面2-3mm，可触摸感知</li>
+                            <li><strong>可翻转双面设计：</strong>正面是学习笔记，翻转背面是"好事记录本"，一本两用</li>
+                            <li><strong>每日好事打卡：</strong>每页底部有7个打卡格，做一件好事打一个勾，集满可获得奖励</li>
+                            <li><strong>磁性书签系统：</strong>内置磁性书签，可吸附在任意页面，不会丢失</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 产品3 -->
+            <div class="product-card">
+                <div class="product-header cat-3">📱 "向阳"太阳能充电宝</div>
+                <img src="03_powerbank.png" alt="向阳太阳能充电宝" class="product-image">
+                <div class="product-content">
+                    <div class="innovation-tag">功能创新 · 环保理念</div>
+                    <h2 class="product-title">创意亮点</h2>
+                    <p class="product-desc">
+                        雷锋精神如同太阳，温暖人心。这款充电宝将雷锋精神比作太阳，用向日葵造型提醒我们：
+                        永远追随光明，传递温暖。向日葵虽小，却始终追随阳光。
+                    </p>
+                    <div class="features">
+                        <h3>✨ 核心创新</h3>
+                        <ul>
+                            <li><strong>向日葵造型设计：</strong>12片太阳能花瓣围绕中心排列，每片都是真实的太阳能电池板，可在阳光下自动充电</li>
+                            <li><strong>"正能量指数"显示：</strong>LED屏幕不只显示电量百分比，更显示"正能量指数"，将充电过程赋予精神意义</li>
+                            <li><strong>智能光感追踪：</strong>内置光感芯片，自动识别光照最强方向，提示用户调整角度</li>
+                            <li><strong>环保材质理念：</strong>外壳采用可降解生物塑料，太阳能充电减少电力消耗</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 产品4 -->
+            <div class="product-card">
+                <div class="product-header cat-4">🎖️ AR互动成长纪念卡</div>
+                <img src="04_ar_card.png" alt="AR互动纪念卡" class="product-image">
+                <div class="product-content">
+                    <div class="innovation-tag">AR技术 · 沉浸体验</div>
+                    <h2 class="product-title">创意亮点</h2>
+                    <p class="product-desc">
+                        这不是一张普通的纪念卡，而是连接现实与虚拟的桥梁。用手机扫描卡片，雷锋叔叔的3D形象会"跳"出来，
+                        讲述他的故事。传统的纸质卡片，插上了科技的翅膀。
+                    </p>
+                    <div class="features">
+                        <h3>✨ 核心创新</h3>
+                        <ul>
+                            <li><strong>AR虚拟形象：</strong>扫描后出现3D雷锋形象，可360度旋转查看，具有多个互动动作（敬礼、挥手、讲故事）</li>
+                            <li><strong>全息材质卡片：</strong>采用镭射全息印刷工艺，不同角度呈现不同彩虹色泽，视觉效果震撼</li>
+                            <li><strong>互动故事模式：</strong>点击虚拟雷锋，他会讲述不同的助人为乐故事，共收录12个经典故事</li>
+                            <li><strong>成长记录功能：</strong>卡片背面有二维码，关联个人成长档案，记录每学期的"好人好事"</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 产品5 -->
+            <div class="product-card">
+                <div class="product-header cat-5">🎁 "雷锋故事"主题盲盒</div>
+                <img src="05_blindbox.png" alt="雷锋故事盲盒" class="product-image">
+                <div class="product-content">
+                    <div class="innovation-tag">游戏化设计 · 社交收集</div>
+                    <h2 class="product-title">创意亮点</h2>
+                    <p class="product-desc">
+                        将雷锋的12个经典故事转化为可收集的盲盒公仔，每一款都还原一个真实的助人为乐场景。
+                        通过"盲盒"这一Z世代最喜爱的形式，让学习雷锋精神变成充满惊喜和期待的收集游戏。
+                    </p>
+                    <div class="features">
+                        <h3>✨ 核心创新</h3>
+                        <ul>
+                            <li><strong>12个经典故事：</strong>每款盲盒对应一个真实故事（雨中送伞、补鞋子、扶老奶奶过马路等）</li>
+                            <li><strong>可组合街景设计：</strong>每个公仔都有独立磁吸底座，12款可拼接成完整的"雷锋故事街景"</li>
+                            <li><strong>隐藏款"钉子精神"：</strong>限量版金色款，抽中概率1/50，具有极高收藏价值</li>
+                            <li><strong>故事卡片配套：</strong>每个盲盒内附一张精美故事卡，讲述该款公仔对应的雷锋故事</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="summary">
+            <h2>🎯 设计总结</h2>
+            <p>
+                <span class="highlight">"锋芒少年"系列</span>不是简单地把"雷锋"二字印在商品上，
+                而是将雷锋精神<strong>融入产品的每一个设计细节</strong>
+            </p>
+            <p style="margin-top: 30px;">
+                ⚡ 卫衣的<strong>螺丝钉拉链</strong>，让每次穿衣都成为精神提醒<br>
+                📚 笔记本的<strong>好事打卡</strong>，让善良成为可量化的习惯<br>
+                ☀️ 充电宝的<strong>向日葵造型</strong>，让科技产品承载温暖象征<br>
+                🎥 纪念卡的<strong>AR技术</strong>，让传统文化插上科技翅膀<br>
+                🎁 盲盒的<strong>故事场景</strong>，让学习过程充满惊喜和期待
+            </p>
+            <p style="margin-top: 35px; font-size: 1.4em;">
+                这就是真正的<span class="highlight">"创新传承"</span><br>
+                让雷锋精神以更酷、更有趣、更符合时代的方式<br>
+                走进新一代少年的生活！
+            </p>
+            <p style="margin-top: 40px; font-size: 1.2em; font-style: italic;">
+                🌟 让雷锋精神，从口号变成习惯，从说教变成体验 🌟
+            </p>
+        </div>
+    </div>
+</body>
+</html>
